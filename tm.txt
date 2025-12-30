@@ -1,0 +1,11 @@
+ mvn archetype:generate -DarchetypeGroupId=org.apache.maven.archetypes -DarchetypeArtifactId=maven-archetype-webapp -DarchetypeVersion=1.4 -DgroupId=com.helloworld -DartifactId=helloworld-web -DinteractiveMode=false -U 
+
+ cp target/helloworld.war   /opt/tomcat/webapps
+
+ export M2_HOME=/opt/maven 
+export M2=/opt/maven/bin 
+export PATH=$PATH:$M2
+
+
+export JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto 
+export PATH=$PATH:$JAVA_HOME/bin
