@@ -1,0 +1,33 @@
+sudo su -
+yum install docker
+systemctl start docker
+docker images
+docker ps
+docker ps -a
+docker pull tomcat
+docker images
+docker ps
+docker run -d --name tc1 -p 8081:8080 tomcat:latest
+docker ps
+docker exec -it tc1 /bin/bash
+ls
+cd webapps.dist/
+ls
+cp -R * ../webapps/
+cd ..
+cd webapps
+ls
+exit
+
+
+
+vi Dockerfile
+
+FROM tomcat:latest
+RN cp -R /usr/local/tomcat/webapps.dist/* /usr/local/tomcat/webapps/
+COPY ./*.war .usr/local/tomcat/webapps/
+
+docker build -t sample_image
+docker images
+ducker run -d --name tc2 -p 8082:8080 sample_image
+docker ps
